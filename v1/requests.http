@@ -1,0 +1,72 @@
+@baseUrl = http://localhost:8000
+@cytsa_user = cytsa_user
+@cytsa_pass = cytsa_pass
+
+### 1) Health con Basic Auth
+# @name healthBasic
+GET {{baseUrl}}/health
+Authorization: Basic {{cytsa_user}} {{cytsa_pass}}
+
+### 2) Root con Basic Auth
+# @name rootBasic
+GET {{baseUrl}}/
+Authorization: Basic {{cytsa_user}} {{cytsa_pass}}
+
+### 3) Obtener token Bearer (usando Basic)
+# @name getToken
+POST {{baseUrl}}/token
+Authorization: Basic {{cytsa_user}} {{cytsa_pass}}
+Content-Type: application/json
+
+{}
+
+### 4) Listar QRs con Bearer
+GET {{baseUrl}}/qrs
+Authorization: Bearer {{getToken.response.body.access_token}}
+
+### 5) Buscar QR por id con Bearer
+GET {{baseUrl}}/qrs/1
+Authorization: Bearer {{getToken.response.body.access_token}}
+
+### 6) Buscar QR por codeSAP + serial con Bearer
+GET {{baseUrl}}/qrs/cod/COD123/1
+Authorization: Bearer {{getToken.response.body.access_token}}
+
+### 7) Crear QR con Bearer
+# @name createQr
+POST {{baseUrl}}/qrs
+Authorization: Bearer {{getToken.response.body.access_token}}
+Content-Type: application/json
+
+{
+  "codeSAP": "COD123",
+  "serial": 2,
+  "year": "2026",
+  "revision": 0,
+  "supSAP": "SUP001"
+}
+
+### 8) Actualizar QR con Bearer
+PUT {{baseUrl}}/qrs/{{createQr.response.body.id}}
+Authorization: Bearer {{getToken.response.body.access_token}}
+Content-Type: application/json
+
+{
+  "codeSAP": "COD123-UPDATED",
+  "serial": 2,
+  "year": "2026",
+  "revision": 1,
+  "supSAP": "SUP001"
+}
+
+### 9) Eliminar QR con Bearer
+DELETE {{baseUrl}}/qrs/{{createQr.response.body.id}}
+Authorization: Bearer {{getToken.response.body.access_token}}
+
+###
+
+GET {{baseUrl}}/qrs/ser/{{createQr.response.body.codeSAP}}
+Authorization: Bearer {{getToken.response.body.access_token}}
+
+### 10) Ejemplo sin auth (debe devolver 401)
+GET {{baseUrl}}/health

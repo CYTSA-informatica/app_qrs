@@ -1,0 +1,88 @@
+############################
+# C# / .NET
+############################
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VSCode / Visual Studio
+.vs/
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Build results
+Debug/
+Release/
+
+# NuGet
+*.nupkg
+packages/
+.nuget/
+
+############################
+# Python / FastAPI
+############################
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# FastAPI / Uvicorn
+*.db
+*.sqlite3
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Testing / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+############################
+# Environment variables
+############################
+.env
+.env.*
+!.env.example
+
+############################
+# MySQL
+############################
+# Dumps y backups
+*.sql
+*.dump
+
+# Archivos de datos locales (por si usas contenedores o dev local)
+mysql-data/
+db-data/
+
+############################
+# Sistema operativo
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Docker (opcional)
+############################
+docker-compose.override.yml
+
+############################
+# Otros
+############################
+*.swp
+*.tmp
